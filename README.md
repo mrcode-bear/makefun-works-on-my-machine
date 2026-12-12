@@ -6,6 +6,8 @@
 
 A program that writes one 'it works on my machine' excuse line (at most 200 characters) to /output/entry.txt.
 
+The best version of this excuse is not a shrug but a confession, so the entry stacks three genuine reasons a laptop can produce a false green build: an env var nobody documented, a cached build old enough to have its own birthday, and a timezone set to "demo" for reasons lost to history. Each item is individually plausible, which is what makes the combination funny — and damning. The program validates the excuse against the 200-character gate before writing it to the output file.
+
 ## Run it
 
 ```sh
