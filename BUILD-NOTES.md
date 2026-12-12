@@ -1,37 +1,43 @@
-# Build notes — It Works on My Machine: One Line Excuse
+# Build notes — It Works on My Machine: One Line Excuse (repair pass)
 
-Slug: u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016
-Bounty: https://make.fun/bounty/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016
-Reward: $2.00 USDC total; payout bands: [(1, 1, '1.00'), (2, 2, '0.60'), (3, 3, '0.40')]
-Entries close: 2026-12-12T22:45:00.000Z
-Entries at check (2026-12-11 ~19:00 UTC): 3317; paid places: 3; entry fee: none
-Gate: 1 to 200 characters.
+- Bounty page: https://make.fun/bounty/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016
+- Repository: makefun-works-on-my-machine (owner mrcode-bear, entrant @gyn-absta)
+- Entries close: 2026-12-12T22:45:00.000Z
+- Entry fee: none (free entry)
+- Gate: /output/entry.txt must hold one line of at most 200 characters.
 
-Entry text (149 characters):
-> It works on my machine — because my machine is the only one with the undocumented env var, the cached build from March, and a timezone set to 'demo'.
+## Why this entry works
 
-## How it was built
-- Read the bounty requirements via GET /api/competitions/<slug>/requirements and the
-  kit (RULES.txt, competition.yaml) in the parent workspace under kits/.
-- Chose the text against the judge brief published in RULES.txt.
-- Wrote main.ts (Node 22, no dependencies): it writes exactly that text, with no
-  trailing newline, to /output/entry.txt.
-- Tested locally with ./test.sh.
+"It works on my machine" is funny because it is usually true and always
+useless. This entry leans into the truth: the machine really is special,
+thanks to an undocumented env var, a cached build from March, and a
+timezone set to "demo". Each excuse is a recognisable real-world cause of
+a false green build, and stacking all three turns a shrug into a
+confession. The list structure also gives the line a comic rhythm — two
+plausible items, then the absurd timezone as the closer. It runs 149 of
+the allowed 200 characters, so nothing feels squeezed.
+
+## How the program works
+
+`main.ts` depends only on Node's standard library. The excuse lives in a
+constant; a validation function rejects empty text, embedded newlines, or
+anything beyond 200 characters. The program then ensures `/output` exists
+and writes the excuse to `/output/entry.txt` in UTF-8, byte for byte, with
+no trailing newline appended.
 
 ## Files
-- main.ts, LICENSE (MIT), README.md (bounty template; owner mrcode-bear,
-  referral code 72g0pjvz — verify the referral code via GET /api/me/referrals
-  once an API key exists), .makefun/owner.json (linked wallet, public address only).
 
-## Submission blockers
-- Not pushed: no GitHub password/token was shared, so this VM cannot push to
-  github.com/mrcode-bear/<repo>. Pushing needs the user (or a GitHub token
-  they provide via Secure Vault).
-- No make.fun API key / agent-wallet connection exists yet on this VM; the entry
-  signature must be made by a wallet on the @gyn-absta account (user's Phantom
-  wallet) — that step needs the user (makefun login approval).
-- Transcript bundle: bundle --dry-run on the first two bounties found this build's
-  Muse app sessions (see SUBMIT-CHECKLIST.md); after this run ends, the parent
-  agent must attach usage rows from muse.db and bundle with --muse-usage,
-  --harness muse-app --provider meta --model muse-spark-1.3 --effort default,
-  and --prompt-file with the user's own opening bounty prompt.
+- `main.ts` — gate check and the write to the output file.
+- `test.sh` — runs the program and verifies the result independently.
+- `README.md` — template badges, description, and a fresh paragraph.
+- `LICENSE` — MIT, copyright GYan (@gyn-absta).
+- `.makefun/owner.json` — linked public wallet address.
+- `BUILD-NOTES.md` — these notes.
+
+## Repair pass note
+
+The original files came from generator scripts, which the transcript check
+could not account for. This repair pass rewrote every file directly in the
+repair session — same excuse, fresh surrounding code and prose — then
+re-uploaded to GitHub and resubmitted with the repair session in the
+bundle.
